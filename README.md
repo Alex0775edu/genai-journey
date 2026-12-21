@@ -1,0 +1,58 @@
+# genai-journey
+
+Daily log of my Generative AI learning — one day at a time, code first, notes after.
+
+I'm Aditya Kumar, a Diploma CSE student (Mahamaya Polytechnic, BTE UP, 2027). This repo is my
+GenAI track: every day I build one small thing that runs, and commit it here.
+
+## Progress
+
+| Day | Date | What I built | File |
+|-----|------|--------------|------|
+| 1 | 21 Dec 2026 | First Gemini API call — `google-genai` SDK, model reply on console | `first_ai.py` |
+| 2 | 22 Dec 2026 | RAG basics — same question with and without context, then a file-grounded answer | `first_ai.py`, `ask_file.py`, `about_me.txt` |
+
+## Files
+
+- `first_ai.py` — Day 1: minimal Gemini call. Day 2: same file used to test a question with no context vs with inline context.
+- `ask_file.py` — Day 2: reads `about_me.txt`, passes it as context, and answers only from that file. If the answer isn't in the file it says `ye information nahi hai`.
+- `about_me.txt` — the context file used by `ask_file.py`.
+- `notes/` — day-wise class notes (added as the course goes).
+
+## Setup
+
+```bash
+pip install google-genai
+```
+
+Set the API key as an environment variable — never in code, never in the repo.
+
+Linux / macOS:
+```bash
+export GEMINI_API_KEY=your_key_here
+```
+
+Windows PowerShell:
+```powershell
+$env:GEMINI_API_KEY="your_key_here"
+```
+
+Get a key from https://ai.google.dev/gemini-api/docs/api-key
+
+## Run
+
+```bash
+python first_ai.py
+python ask_file.py
+```
+
+## What I'm learning
+
+- How an LLM call actually works (client, model, prompt, response)
+- Why the same model gives different answers with and without context
+- Hallucination, and how grounding a prompt in a file fixes it
+- Next: embeddings, vector search, retrieval over my own documents
+
+## Note
+
+API keys are not committed. `GEMINI_API_KEY` is read from the environment only.
