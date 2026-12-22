@@ -1,0 +1,32 @@
+## **About Me**
+
+I am a Computer Science and Engineering student, developer, and aspiring entrepreneur passionate about technology and innovation.
+
+I am pursuing a Diploma in Computer Science and Engineering at Mahamaya Polytechnic of Information Technology, with an expected graduation year of 2027.
+
+I have practical experience in Python, Django, PHP, MySQL, JavaScript, Firebase, and web development. I have completed industrial training in Python with Django and PHP Web Development at Techsima Solution.
+
+### **My Projects**
+
+- **SkillSum Attendance:** An attendance management Android application.
+- **SkillSum ResultSetu:** A platform simplifying BTEUP result access and analysis.
+- **SkillSum Website:** A technology and software services platform.
+- **EMS & SIMS:** Management system projects built using Python and Django.
+
+### **My Vision**
+
+I am building **SkillSum Innovations**, with a vision to create practical software solutions, AI-powered applications, websites, and innovative technology products.
+
+### **My Interests**
+
+- Artificial Intelligence & Machine Learning
+- Data Science & Analytics
+- Software Engineering
+- Full-Stack Web Development
+- Entrepreneurship & Innovation
+
+### **My Mindset**
+
+I believe in learning by building, solving real-world problems, and continuously improving my skills. I prefer practical experience over just theoretical knowledge and always look for opportunities to challenge myself.
+
+**Learner by curiosity. Developer by passion. Entrepreneur by vision.** 🚀
