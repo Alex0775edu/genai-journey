@@ -1,7 +1,7 @@
 from google import genai
 import os, re, math, json, time
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"]) 
-CACHE = "embeddings,json"
+CACHE = "embeddings.json"
 
 with open("about_me.txt", "r", encoding="utf-8") as f:
     text = f.read()
