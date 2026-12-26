@@ -1,5 +1,9 @@
 from google import genai
 import os, re, math, json, time
+def ask(question):
+    qv = embed([question])[0]
+    scored = sorted(zip(chunks, cvs), key=lambda p: cosine(qv, p[1]), reverse=True)
+    return scored[0][0]
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"]) 
 CACHE = "embeddings.json"
 
@@ -38,7 +42,5 @@ def cosine(a, b):
     return dot / (na * nb)
 
 sawaal = "main kya seekh raha hu?"
-qv = embed([sawaal])[0]
-scored = sorted(zip(chunks, cvs), key=lambda p: cosine(qv, p[1]), reverse=True)
-for c, v in scored:
-    print(round(cosine(qv, v), 3), "|", str(c)[:50].replace("\n", " "))
+result = ask(sawaal)
+print(ask("mera naam kya hai?"))
