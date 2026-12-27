@@ -14,6 +14,7 @@ GenAI track: every day I build one small thing that runs, and commit it here.
 | 3 | 23 Dec 2026 | RAG part 1 — file split into chunks, keyword scoring picks the top chunks, sent only those to the model. Found two real limits: vocabulary mismatch and bad chunking. | `rag_basic.py` |
 | 4 | 24 Dec 2026 | RAG part 2 — embeddings replace word matching. Chunking fixed so a heading stays with its content, then cosine similarity ranks chunks by meaning: the chunk that scored 0 on keyword matching came first at 0.62. | `rag_embed.py`, `test_embed.py` |
 | 5 | 25 Dec 2026 | Embeddings cached to disk — the second run makes zero API calls. Also covered chunk-size and top-k tradeoffs, and why generated files stay out of git. | `rag_cache.py`, `.gitignore` |
+| 6 | 26 Dec 2026 | The whole retrieval flow moved into one function — `ask(question)` embeds the question, ranks the chunks by cosine similarity and returns the best one. Two questions run through the same function instead of copy-pasted code. | `rag_cache.py` |
 
 ## Files
 
@@ -22,7 +23,7 @@ GenAI track: every day I build one small thing that runs, and commit it here.
 - `rag_basic.py` — Day 3: splits about_me.txt into chunks, scores each chunk against the question by word overlap, sends only the top 2-4 chunks. Cuts 1511 chars down to 322 while still answering correctly.
 - `rag_embed.py` — Day 4: splits on `##`/`###` headings, embeds each chunk with `gemini-embedding-001`, ranks by cosine similarity, sends the top chunks. Fixes Day 3's vocabulary mismatch.
 - `test_embed.py` — Day 4: throwaway probe that printed the embedding response shape, which is how he found `values` and the 3072-number vector.
-- `rag_cache.py` — Day 5: same retrieval as Day 4, but the chunk vectors are cached in `embeddings.json`, keyed on the chunk list, so editing about_me.txt rebuilds the cache automatically. `embeddings.json` is gitignored because it is generated.
+- `rag_cache.py` — Day 5: same retrieval as Day 4, but the chunk vectors are cached in `embeddings.json`, keyed on the chunk list, so editing about_me.txt rebuilds the cache automatically. `embeddings.json` is gitignored because it is generated. Day 6: the retrieval flow now lives inside one `ask(question)` function, called twice with different questions.
 - `about_me.txt` — the context file used by `ask_file.py`.
 - `notes/` — day-wise class notes (added as the course goes).
 
