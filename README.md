@@ -16,6 +16,7 @@ GenAI track: every day I build one small thing that runs, and commit it here.
 | 5 | 25 Dec 2026 | Embeddings cached to disk — the second run makes zero API calls. Also covered chunk-size and top-k tradeoffs, and why generated files stay out of git. | `rag_cache.py`, `.gitignore` |
 | 6 | 26 Dec 2026 | The whole retrieval flow moved into one function — `ask(question)` embeds the question, ranks the chunks by cosine similarity and returns the best one. Two questions run through the same function instead of copy-pasted code. | `rag_cache.py` |
 | 7 | 27 Dec 2026 | Gemini call inside ask() aur top_k=3 | `rag_cache.py` |
+| 8 | 28 Dec 2026 | Revision — Days 1-7: chunking, why keyword retrieval failed on Day 3, what embeddings changed, cosine similarity, and what `top_k` does. | `rag_cache.py` |
 
 ## Files
 
