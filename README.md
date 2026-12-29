@@ -17,6 +17,7 @@ GenAI track: every day I build one small thing that runs, and commit it here.
 | 6 | 26 Dec 2026 | The whole retrieval flow moved into one function — `ask(question)` embeds the question, ranks the chunks by cosine similarity and returns the best one. Two questions run through the same function instead of copy-pasted code. | `rag_cache.py` |
 | 7 | 27 Dec 2026 | Gemini call inside ask() aur top_k=3 | `rag_cache.py` |
 | 8 | 28 Dec 2026 | Revision — Days 1-7: chunking, why keyword retrieval failed on Day 3, what embeddings changed, cosine similarity, and what `top_k` does. | `rag_cache.py` |
+| 9 | 29 Dec 2026 | Answer caching — key = hash(model + prompt + temperature), answer stored in a JSON file on disk, HIT/MISS with elapsed ms, TTL expiry. Repeat questions stop costing a model call. | `day9_cache.py`, `.gitignore` |
 
 ## Files
 
@@ -26,6 +27,7 @@ GenAI track: every day I build one small thing that runs, and commit it here.
 - `rag_embed.py` — Day 4: splits on `##`/`###` headings, embeds each chunk with `gemini-embedding-001`, ranks by cosine similarity, sends the top chunks. Fixes Day 3's vocabulary mismatch.
 - `test_embed.py` — Day 4: throwaway probe that printed the embedding response shape, which is how he found `values` and the 3072-number vector.
 - `rag_cache.py` — Day 5: same retrieval as Day 4, but the chunk vectors are cached in `embeddings.json`, keyed on the chunk list, so editing about_me.txt rebuilds the cache automatically. `embeddings.json` is gitignored because it is generated. Day 6: the retrieval flow now lives inside one `ask(question)` function, called twice with different questions. Day 7: `ask()` takes `top_k=3`, sends the top 3 chunks to Gemini, and returns a generated answer instead of a chunk.
+- `day9_cache.py` — Day 9: caches whole answers, not just embeddings. Key = sha256(model + prompt + temperature), answer + timestamp saved in `answers_cache.json`, so a repeat question prints HIT in under a millisecond instead of a 1-3 second model call. `cacheable=False` for questions that must never be cached, and a TTL so stale answers expire. `answers_cache.json` is gitignored because it is generated.
 - `about_me.txt` — the context file used by `ask_file.py`.
 - `notes/` — day-wise class notes (added as the course goes).
 
